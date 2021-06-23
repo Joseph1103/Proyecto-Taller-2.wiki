@@ -9,7 +9,7 @@ Secciones de Código Importantes
 Se realizará un pequeño resumen de las secciones de código importantes del trabajo 
 Movimiento del Jugador
 Comenzando con el movimiento del jugador fue creado con eventos en la interfaz grafica Tkinter, haciendo llamada de estos mas adelante con .bind así logran el movimiento del jugador principal.
-```     def left(event):
+```def left(event):
             x = -12
             y = 0
             self.canvas.move(self.nave, x, y)
