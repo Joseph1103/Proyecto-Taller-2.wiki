@@ -7,11 +7,13 @@ Para el momento en que los requisitos para esta nueva aplicación de prueba son 
 Secciones de Código Importantes 
 
 Se realizará un pequeño resumen de las secciones de código importantes del trabajo 
+Movimiento del Jugador
 Comenzando con el movimiento del jugador fue creado con eventos en la interfaz grafica Tkinter, haciendo llamada de estos mas adelante con .bind así logran el movimiento del jugador principal.
 
-Movimiento de proyectiles 
+Movimiento de proyectiles:
 Se produjo el movimiento de los proyectiles haciendo un bucle en el que siempre estuvieran en constante movimiento y que al chocha con los extremos estos rebotaran en posiciones aleatorias
 
+QuickSort:
 
 Resultados
 A continuación se mostraran resultados con screenshots del proyecto. Estos se visualizaran desde google Drive 
