@@ -10,7 +10,7 @@ Se realizará un pequeño resumen de las secciones de código importantes del tr
 Movimiento del Jugador
 Comenzando con el movimiento del jugador fue creado con eventos en la interfaz grafica Tkinter, haciendo llamada de estos mas adelante con .bind así logran el movimiento del jugador principal.
 ```
-       def left(event):
+        def left(event):
             x = -12
             y = 0
             self.canvas.move(self.nave, x, y)
@@ -38,12 +38,65 @@ Comenzando con el movimiento del jugador fue creado con eventos en la interfaz g
 ``` 
 
 Movimiento de proyectiles:
-Se produjo el movimiento de los proyectiles haciendo un bucle en el que siempre estuvieran en constante movimiento y que al chocha con los extremos estos rebotaran en posiciones aleatorias
+Se produjo el movimiento de los proyectiles haciendo un bucle en el cual tomando en cuenta los limites de la pantalla y la posición en el eje "x" y "y", estos al chocar con los extremos estos rebotaran en posiciones aleatorias, dándoles "libertad de movimiento".
+```
+    def MovimientoProyectil(self, meteorito, nave):
 
-QuickSort:
+        x = 5
+        y = 5
+        colisionando = False
+
+        while (self.alive):
+
+            coordsMeteorito = self.canvas.bbox(meteorito)
+
+            if coordsMeteorito[0] <= 5:
+                x = random.randint(1, 5)
+                y = random.randint(-5, 5)
+
+            if coordsMeteorito[2] >= 800:
+                x = random.randint(-5, -1)
+                y = random.randint(-5, 5)
+
+            if coordsMeteorito[1] <= 5:
+                y = random.randint(1, 5)
+                x = random.randint(-5, 5)
+
+            if coordsMeteorito[3] >= 600:
+                y = random.randint(-5, -1)
+                x = random.randint(-5, 5)
+
+            self.canvas.move(meteorito, x, y)
+
+            colisionando = self.Colision(meteorito, nave, colisionando)
+
+            self.canvas.update()
+
+            time.sleep(0.01)
+```
+
+QuickSort: el metodo de ordenamiento "quicksort" funciona de la siguiente manera, toma la lista y, esta se divide tomando un punto intermedio de tal forma que queden dos listas, una con los elementos menores y otra con los elementos mayores, posterior a eso, según lo desee el usuario acomodara esta, ya sea, en orden ascendente o descendente.
+```
+def quicksort(lista):
+
+    if len(lista) == 1 or len(lista) == 0:
+        return lista
+    else:
+        pivot = lista[0][1]
+        i = 0
+        for j in range(len(lista) - 1):
+            if lista[j + 1][1] < pivot:
+                lista[j + 1], lista[i + 1] = lista[i + 1], lista[j + 1]
+                i += 1
+        lista[0], lista[i] = lista[i], lista[0]
+        first_part = quicksort(lista[:i])
+        second_part = quicksort(lista[i + 1:])
+        first_part.append(lista[i])
+        return first_part + second_part
+```
 
 Resultados
-A continuación se mostraran resultados con screenshots del proyecto. Estos se visualizaran desde google Drive 
+A continuación se mostraran resultados con screenshots del proyecto. Estos se visualizaran desde Google Drive 
 
 Imagen de Pantalla de Inicio 
 https://drive.google.com/file/d/1um56KdlWA2hGBNd_FhdLAWjNPulnaHxt/view?usp=sharing
